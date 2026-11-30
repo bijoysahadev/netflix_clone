@@ -1,8 +1,16 @@
 import React from 'react'
+import HomeScreen from './HomeScreen'
+import AuthScreen from './AuthScreen'
 
 const   HomePage = () => {
+  const user=false
   return (
-    <div className=' hero-bg h-screen text-blue-700 text-9xl' >HomePage</div>
+    <div className='  ' >
+
+      {
+        user ?<HomeScreen/>:<AuthScreen/>
+      }
+    </div>
   )
 }
 
