@@ -1,5 +1,6 @@
 import express from 'express'
-import { Login, Logout, signUp } from '../Controllers/authController.js'
+import { authCheck, Login, Logout, signUp } from '../Controllers/authController.js'
+import { protectRoute } from '../Middleware/protectRoute.js'
 const router=express.Router()
 
 
@@ -13,5 +14,6 @@ const router=express.Router()
 router.post("/signup", signUp)
 router.post("/login", Login)
 router.post("/logout", Logout)
+router.get("/authCheck",protectRoute,authCheck )
 
 export default router

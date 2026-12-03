@@ -1,12 +1,15 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useAuthStore } from '../Store/authUser'
+
 const LoginPage = () => {
   const [email, setEmail] = useState("")
-
+  const {login}=useAuthStore()
   const [password, setPassword] = useState("")
   let handleLogin = (e) => {
     e.preventDefault()
-    console.log(email,  password);
+    // console.log(email,  password);
+    login({email,password})
 
   }
 
