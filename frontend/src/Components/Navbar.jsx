@@ -2,10 +2,11 @@ import React, { useContext, useState } from 'react'
 import {Link} from "react-router-dom"
 import { LogOut, Menu, Search } from 'lucide-react'
 import { useAuthStore } from '../Store/authUser'
-
+import { useContentStore } from '../Store/Content'
 const Navbar = () => {
     const[isMobileMenuOpen,setIsMobileOpen]=useState(false)
     const {user,logout} = useAuthStore()
+    const { setContentType } = useContentStore()
        const  toggleMobileMenu=()=>{
    setIsMobileOpen(!isMobileMenuOpen)
 
