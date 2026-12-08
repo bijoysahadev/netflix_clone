@@ -19,16 +19,7 @@ const MovieSlider = ({category}) => {
         }
         getContent()
      },[contentType,category])
-     const scrollLeft=()=>{
-        if(sliderRef.current) {
-            sliderRef.current.scrollBy({left:-sliderRef.current.offsetWidth,behavior:"smooth"})
-        }
-
-     }
-     const scrollRight=()=>{
-         sliderRef.current.scrollBy({left:sliderRef.current.offsetWidth,behavior:"smooth"})
-
-     }
+    
    return (
     <div className='text-white bg-black relative px-5 md:px-20  '  onMouseEnter={()=>setShowArrows(true)}
      onMouseLeave={()=>setShowArrows(false)}

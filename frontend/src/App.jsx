@@ -7,6 +7,7 @@ import Footer from './Components/Footer'
 import toast, { Toaster } from 'react-hot-toast';
 import { useAuthStore } from './Store/authUser'
 import { useEffect } from 'react'
+import WatchPage from './Pages/WatchPage'
 import { Loader } from 'lucide-react'
 const App = () => {
   const  {user,isCheckingAuth,authcheck}=useAuthStore()
@@ -18,7 +19,7 @@ const App = () => {
     return (
       <div className='h-screen'>
       <div className='flex justify-center items-center bg-black h-full' >
-          <Loader className='animate sppin text-red-500 size-10' />
+          <Loader className='animate spin text-red-500 size-10' />
       </div>
       </div>
     )
@@ -29,6 +30,7 @@ const App = () => {
       <Route path='/' element={<HomePage/>} />
       <Route path='/login' element={ !user ? <LoginPage/> : <Navigate to={'/'} /> } />
       <Route path='/signup' element={ !user ? <SignUpPage/> :<Navigate to={'/'} /> } />
+     <Route path='/watch/:id' element={user ? <WatchPage/> : <Navigate to={'/login'} />} />
     </Routes>
     <Toaster/>
     <Footer/>

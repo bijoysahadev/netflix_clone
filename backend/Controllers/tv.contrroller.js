@@ -25,7 +25,7 @@ export async function getTvTrailers(req,res) {
 export   async function getTvDetauls  (req,res) {
     const {id}=req.params
  try {
-   const data = await fetchFromTMDB(`https://api.themoviedb.org/3/tv/${id}/videos?language=en-US`)
+   const data = await fetchFromTMDB(`https://api.themoviedb.org/3/tv/${id}?language=en-US`)
     res.status(200).json({success:true,content:data})
  } catch (error) {
     if(error.message.includes("404")) {
