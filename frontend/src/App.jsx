@@ -9,6 +9,7 @@ import { useAuthStore } from './Store/authUser'
 import { useEffect } from 'react'
 import WatchPage from './Pages/WatchPage'
 import { Loader } from 'lucide-react'
+import SearchPage from './Pages/SearchPage'
 const App = () => {
   const  {user,isCheckingAuth,authcheck}=useAuthStore()
   console.log("auth user is here:",user);
@@ -31,6 +32,7 @@ const App = () => {
       <Route path='/login' element={ !user ? <LoginPage/> : <Navigate to={'/'} /> } />
       <Route path='/signup' element={ !user ? <SignUpPage/> :<Navigate to={'/'} /> } />
      <Route path='/watch/:id' element={user ? <WatchPage/> : <Navigate to={'/login'} />} />
+     <Route path='/search' element={user ? <SearchPage/> : <Navigate to={'/login'} />} />
     </Routes>
     <Toaster/>
     <Footer/>
