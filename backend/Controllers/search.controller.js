@@ -1,7 +1,7 @@
 import { User } from "../Models/user.model.js";
 import { fetchFromTMDB as fecthFrromTMDB } from "../Services/tmdb.service.js";
 
-export async function searrchPerson ( req,res) {
+export async function searchPerson ( req,res) {
     const{query}=req.params
     try {
      const response=await fecthFrromTMDB( `https://api.themoviedb.org/3/search/person?query=${query}&include_adult=false&language=en-US&page=1`) 
@@ -15,7 +15,7 @@ export async function searrchPerson ( req,res) {
                 id:response.results[0].id,
                 image:response.results[0].profile_path,
                 title:response.results[0].name,
-                searrrchType:"person",
+                searchType:"person",
                 "createdAt":new Date ()
             }
         }
@@ -28,7 +28,7 @@ export async function searrchPerson ( req,res) {
     }
  
 }
-export async function searrchMovie ( req,res) {
+export async function searchMovie ( req,res) {
     const{query}=req.params
     try {
      const response=await fecthFrromTMDB( `https://api.themoviedb.org/3/search/movie?query=${query}&include_adult=false&language=en-US&page=1`) 
@@ -44,7 +44,7 @@ export async function searrchMovie ( req,res) {
                 id:response.results[0].id,
                 image:response.results[0].poster_path,
                 title:response.results[0].title,
-                searrrchType:"movie",
+                searchType:"movie",
                 "createdAt":new Date ()
             }
         }
@@ -55,7 +55,7 @@ export async function searrchMovie ( req,res) {
         res.status(500).json({success:false,message:"Interrnal Server Error"})
     }
 }
-export async function searrchTv ( req,res) {
+export async function searchTv ( req,res) {
     const{query}=req.params
     try {
         const response=await fecthFrromTMDB( `https://api.themoviedb.org/3/search/tv?query=${query}&include_adult=false&language=en-US&page=1`)  
@@ -69,7 +69,7 @@ export async function searrchTv ( req,res) {
                 id:response.results[0].id,
                 image:response.results[0].poster_path,
                 title:response.results[0].name,
-                searrrchType:"tv",
+                searchType:"tv",
                 "createdAt":new Date ()
             }
         }
@@ -91,11 +91,11 @@ export async function removeItemFromSearchHistorry(req,res) {
     let{id}=req.params
     id=parseInt(id)
     try {
-        await User.findByIdAndDelete (req.user._id,{
-            $pull:{
-                searchHistory:{id:id},
-            }
-        })
+       await User.findByIdAndUpdate(req.user._id, {
+			$pull: {
+				searchHistory: { id: id },
+			},
+		});
         res.status(200).json({success:true,message:"Items remove the from the search history"})
     } catch (error) {
         console.log("Error in removeItemFromSearchHistory contrroller",error.message);

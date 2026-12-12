@@ -65,7 +65,7 @@ const SearchPage = () => {
                             </div>
                             
                             :
-                            <Link to={`/watch/${result.id}`}>
+                            <Link to={`/watch/${result.id}`} onClick={()=>setContentType(activityTab)} >
                                 <img  className='w-full h-auto rounded' src={ORIGINAL_IMG_BASE_URL  + result.poster_path} alt={result.title   || results.name } />
                                 <h2 className='mt-2 text-xl font-bold' >{result.title  || result.name}</h2>
                             </Link>
